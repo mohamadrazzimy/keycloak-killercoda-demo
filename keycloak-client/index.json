@@ -1,0 +1,69 @@
+{
+  "title": "02 · Keycloak Client Website",
+  "description": "Connect an independent browser application to your Keycloak scenario using OIDC and PKCE.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Start the website",
+        "text": "step1.md"
+      },
+      {
+        "title": "Connect to Keycloak",
+        "text": "step2.md"
+      },
+      {
+        "title": "Try authentication and roles",
+        "text": "step3.md"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    },
+    "assets": {
+      "host01": [
+        {
+          "file": "start.sh",
+          "target": "/opt/keycloak-client/",
+          "chmod": "+x"
+        },
+        {
+          "file": "Dockerfile",
+          "target": "/opt/keycloak-client/",
+          "chmod": "+r"
+        },
+        {
+          "file": "package.json",
+          "target": "/opt/keycloak-client/",
+          "chmod": "+r"
+        },
+        {
+          "file": "server.mjs",
+          "target": "/opt/keycloak-client/",
+          "chmod": "+r"
+        },
+        {
+          "file": "index.html",
+          "target": "/opt/keycloak-client/",
+          "chmod": "+r"
+        },
+        {
+          "file": "app.js",
+          "target": "/opt/keycloak-client/",
+          "chmod": "+r"
+        },
+        {
+          "file": "style.css",
+          "target": "/opt/keycloak-client/",
+          "chmod": "+r"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu"
+  }
+}

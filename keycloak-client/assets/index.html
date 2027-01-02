@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Identity Lab · Keycloak Client</title>
+<link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<header class="header"><div class="header-inner"><div class="brand"><span class="mark" aria-hidden="true">ID</span><div><strong>Identity Lab</strong><span>Keycloak client website</span></div></div><span id="status" class="status" role="status">Not connected</span></div></header>
+<main>
+<section class="intro"><p class="eyebrow">OpenID Connect · Authorization Code + PKCE</p><h1>Explore your identity.</h1><p>Connect to a Keycloak identity provider, sign in, and examine the claims and roles returned to this independent application.</p></section>
+<div class="layout">
+<section class="panel setup">
+<h2>Identity provider</h2>
+<p class="muted">Start the server scenario and register this site's exact URL before connecting.</p>
+<label for="origin">This website's callback URL</label>
+<div class="copy-row"><input id="origin" readonly aria-label="Website callback URL"><button id="copy" type="button" class="secondary">Copy</button></div>
+<form id="config">
+<label for="server">Keycloak server URL</label><input id="server" type="url" placeholder="https://…-8080…" required>
+<div class="fields"><div><label for="realm">Realm</label><input id="realm" value="demo" pattern="[A-Za-z0-9._-]+" required></div><div><label for="client">Client ID</label><input id="client" value="demo-website" pattern="[A-Za-z0-9._-]+" required></div></div>
+<div class="actions"><button id="connect" type="submit">Connect</button><button id="reset" class="secondary" type="button">Reset</button></div>
+</form>
+<p id="message" class="message" role="status">Copy the callback URL and register it in the server scenario first.</p>
+<a id="discovery" target="_blank" rel="noopener noreferrer" hidden>Open OIDC discovery document ↗</a>
+</section>
+<section class="panel auth">
+<h2>Authentication</h2>
+<p id="auth-description" class="muted">Sign in using Keycloak. Your password is entered on Keycloak's own login page, not on this website.</p>
+<div id="signed-out"><div class="empty"><div class="avatar" aria-hidden="true">ID</div><strong>You're not signed in</strong><p>Connect your identity provider to begin.</p></div><button id="login" disabled>Sign in with Keycloak</button></div>
+<div id="signed-in" hidden>
+<div class="identity"><div class="avatar" aria-hidden="true" id="initials">ID</div><div><h3 id="name"></h3><p class="muted" id="email"></p></div></div>
+<dl class="details"><dt>Username</dt><dd id="username"></dd><dt>Token expires</dt><dd id="expiry"></dd><dt>Realm roles</dt><dd id="roles" class="role-list"></dd></dl>
+<div class="actions"><button id="refresh" class="secondary">Refresh token</button><button id="logout">Sign out</button></div>
+</div>
+<div class="demo-users"><strong>Lab accounts</strong><p><code>alice</code> / <code>DemoUser123!</code> — user</p><p><code>bob</code> / <code>DemoAdmin123!</code> — admin</p></div>
+</section>
+</div>
+<section class="panel" id="role-panel" hidden><h2>Role-based views</h2><p class="muted">These cards demonstrate client-side role checks. They do not secure backend resources.</p><div class="role-grid"><div class="role-card"><span id="user-access" class="access"></span><h3>User dashboard</h3><p>Requires <code>demo-user</code>.</p></div><div class="role-card"><span id="admin-access" class="access"></span><h3>Admin dashboard</h3><p>Requires <code>demo-admin</code>.</p></div></div></section>
+<section class="panel" id="token-panel" hidden>
+<div class="title-row"><div><h2>Access token inspector</h2><p class="muted">Decoded claims from your real access token. Decoding is not independent signature verification.</p></div></div>
+<pre id="claims" tabindex="0"></pre>
+<details><summary>Reveal raw access token (demo only)</summary><p class="muted">Treat tokens like passwords. Do not share or paste them into other websites.</p><pre id="raw" tabindex="0"></pre></details>
+</section>
+</main>
+<footer>Training environment only · Temporary sessions · No production secrets</footer>
+</body>
+</html>

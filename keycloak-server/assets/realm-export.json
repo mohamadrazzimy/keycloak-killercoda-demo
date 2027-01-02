@@ -1,0 +1,50 @@
+{
+  "realm": "demo",
+  "displayName": "Keycloak Training Lab",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "resetPasswordAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "bruteForceProtected": true,
+  "accessTokenLifespan": 120,
+  "ssoSessionIdleTimeout": 1800,
+  "roles": {
+    "realm": [
+      {"name": "demo-user", "description": "Access to the ordinary demo dashboard"},
+      {"name": "demo-admin", "description": "Access to the demo admin view (not a Keycloak administrator)"}
+    ]
+  },
+  "clients": [
+    {
+      "clientId": "demo-website",
+      "name": "Killercoda Demo Website",
+      "enabled": false,
+      "protocol": "openid-connect",
+      "publicClient": true,
+      "standardFlowEnabled": true,
+      "implicitFlowEnabled": false,
+      "directAccessGrantsEnabled": false,
+      "serviceAccountsEnabled": false,
+      "fullScopeAllowed": true,
+      "redirectUris": [],
+      "webOrigins": [],
+      "attributes": {"pkce.code.challenge.method": "S256"}
+    }
+  ],
+  "users": [
+    {
+      "username": "alice", "enabled": true, "emailVerified": true,
+      "firstName": "Alice", "lastName": "Learner", "email": "alice@example.invalid",
+      "credentials": [{"type":"password", "value":"DemoUser123!", "temporary":false}],
+      "realmRoles": ["demo-user"]
+    },
+    {
+      "username": "bob", "enabled": true, "emailVerified": true,
+      "firstName": "Bob", "lastName": "Administrator", "email": "bob@example.invalid",
+      "credentials": [{"type":"password", "value":"DemoAdmin123!", "temporary":false}],
+      "realmRoles": ["demo-user", "demo-admin"]
+    }
+  ]
+}

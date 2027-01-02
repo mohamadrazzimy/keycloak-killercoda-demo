@@ -1,0 +1,54 @@
+{
+  "title": "01 · Keycloak Identity Provider",
+  "description": "Launch Keycloak, explore the demo realm, and register a remote OIDC website.",
+  "details": {
+    "intro": {
+      "text": "intro.md",
+      "background": "background.sh"
+    },
+    "steps": [
+      {
+        "title": "Start the identity provider",
+        "text": "step1.md"
+      },
+      {
+        "title": "Register your client website",
+        "text": "step2.md"
+      },
+      {
+        "title": "Explore the realm",
+        "text": "step3.md"
+      }
+    ],
+    "finish": {
+      "text": "finish.md"
+    },
+    "assets": {
+      "host01": [
+        {
+          "file": "start.sh",
+          "target": "/opt/keycloak-server/",
+          "chmod": "+x"
+        },
+        {
+          "file": "register-client.sh",
+          "target": "/opt/keycloak-server/",
+          "chmod": "+x"
+        },
+        {
+          "file": "info.sh",
+          "target": "/opt/keycloak-server/",
+          "chmod": "+x"
+        },
+        {
+          "file": "realm-export.json",
+          "target": "/opt/keycloak-server/",
+          "chmod": "+r"
+        }
+      ]
+    }
+  },
+  "backend": {
+    "imageid": "ubuntu-4GB"
+  }
+}
